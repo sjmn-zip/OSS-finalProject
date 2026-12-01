@@ -1,28 +1,33 @@
 const feed = document.querySelector("#feed");
 
+// HTML 특수문자를 "그냥 글자"로 바꾸기
+function escapeHtml(text) {
+  return String(text ?? "")
+    .replaceAll("&", "&amp;")    // & 를 가장 먼저
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
 // ① 사진 자리: 사진이 있으면 이미지, 없으면 분류 이름
 function createPhoto(item) {
   if (item.photo) {
-    return `<img class="card-photo" src="${item.photo}" alt="${item.name}">`;
+    return `<img class="card-photo" src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.name)}">`;
   }
-  return `<div class="card-photo">${item.category
-    }</div>`;
+  return `<div class="card-photo">${escapeHtml(item.category)}</div>`;
 }
+// ② 분실물 1개 → 카드 HTML 1개
 // ② 분실물 1개 → 카드 HTML 1개
 function createCard(item) {
   return `
     <div class="card">
-      ${createPhoto(item)
-    }
+      ${createPhoto(item)}
       <div class="card-body">
         <span class="card-badge">보관중</span>
-        <span class="card-badge">${item.category
-    }</span>
-        <h3 class="card-title">${item.name
-    }</h3>
-        <p class="card-meta">${item.date
-    } · ${item.place
-    } 보관</p>
+        <span class="card-badge">${escapeHtml(item.category)}</span>
+        <h3 class="card-title">${escapeHtml(item.name)}</h3>
+        <p class="card-meta">${escapeHtml(item.date)} · ${escapeHtml(item.place)} 보관</p>
       </div>
     </div>
   `;
