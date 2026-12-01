@@ -11,7 +11,8 @@ def search_items(items, keyword=""):
             result.append(item)
     return result
 
-
+def main_category(category):
+    return (category or "").split(">")[0].strip()
 
 def filter_items(items, region=None, category=None,
                  start_date=None, end_date=None):
@@ -22,8 +23,10 @@ def filter_items(items, region=None, category=None,
     for item in items:
         if region and item.get("region") != region:
             continue
-        if category and item.get("category") != category:
-            continue
+        if category:
+            full = item.get("category") or ""
+            if category not in (full, main_category(full)):
+                continue
         if start_date or end_date:
             found = item.get("foundDate")
             if not found:

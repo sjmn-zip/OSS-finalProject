@@ -34,10 +34,10 @@ def test_missing_fields_do_not_fail():
 
 
 FILTER_ITEMS = [
-    {"name": "검정 지갑", "category": "지갑", "foundDate": "2026-11-20", "region": "LCA000"},
-    {"name": "아이폰", "category": "휴대폰", "foundDate": "2026-11-21", "region": "LCA000"},
-    {"name": "카드지갑", "category": "지갑", "foundDate": "2026-11-25", "region": "LCI000"},
-    {"name": "우산", "category": "우산"},
+    {"name": "검정 지갑", "category": "지갑 > 남성용 지갑", "foundDate": "2026-11-20", "region": "LCA000"},
+    {"name": "아이폰", "category": "휴대폰 > 스마트폰", "foundDate": "2026-11-21", "region": "LCA000"},
+    {"name": "카드지갑", "category": "지갑 > 여성용 지갑", "foundDate": "2026-11-25", "region": "LCI000"},
+    {"name": "우산", "category": "기타물품 > 우산"},
 ]
 
 
@@ -76,3 +76,7 @@ def test_items_without_date_are_excluded_by_date_filter():
 
 def test_filter_no_match_returns_empty():
     assert filter_items(FILTER_ITEMS, category="노트북") == []
+
+def test_filter_by_full_category():
+    result = filter_items(FILTER_ITEMS, category="지갑 > 여성용 지갑")
+    assert [item["name"] for item in result] == ["카드지갑"]
