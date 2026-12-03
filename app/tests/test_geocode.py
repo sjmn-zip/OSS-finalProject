@@ -1,7 +1,8 @@
 from app import geocode
 
-"""The fake object used instead of the response returned by requests.get"""
+
 class FakeResponse:
+    """The fake object used instead of the response returned by requests.get"""
     def __init__(self, status_code, data=None):
         self.status_code = status_code
         self._data = data
@@ -20,12 +21,14 @@ def test_returns_none_on_error_status(monkeypatch):
     monkeypatch.setattr(geocode.rq, "get", lambda *a, **kw: FakeResponse(400))
     assert geocode.get_coords("종로경찰서") is None
 
+
 def test_returns_none_when_no_results(monkeypatch):
     monkeypatch.setenv("KAKAO_REST_API", "test-key")
     monkeypatch.setattr(
-        geocode.rq, "get", lambda *a, **kw: FakeResponse(200,{"documents": []})
+        geocode.rq, "get", lambda *a, **kw: FakeResponse(200 , {"documents": []})
         )
     assert geocode.get_coords("Knights Who Say Ni!") is None
+
 
 def test_returns_lat_lng_from_first_result(monkeypatch):
     monkeypatch.setenv("KAKAO_REST_API", "test-key")
