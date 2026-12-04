@@ -2,15 +2,31 @@
 <html lang="ko">
 
 <head>
-    <meta charset="UTF-8">
-    <title>JupGo 피드 연습</title>
-    <link rel="stylesheet" href="feed.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JupGo</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <h1>JupGo</h1>
-    <div id="feed"></div> <!-- 카드가 들어갈 빈 자리 -->
-    <script src="feed.js"></script> <!-- 반드시 맨 아래 -->
+  <div class="page">
+    <header class="site-header">
+      <h1 class="logo">Jup<span class="logo-accent">Go</span></h1>
+      <p class="site-desc">경찰청 습득물 공공데이터 · 매일 업데이트</p>
+    </header>
+
+    <!-- 필터 자리: 필터 담당이 지역·분류·기간·검색 입력칸을 넣음 -->
+    <section id="filters" class="slot" aria-label="필터">필터 준비 중</section>
+
+    <div class="feed-toolbar">
+      <p class="feed-count">습득물 <strong id="feed-count">0</strong>건</p>
+    </div>
+
+    <!-- 피드 자리: app.js가 카드를 그림 -->
+    <main id="feed" aria-live="polite"></main>
+  </div>
+
+  <script src="js/app.js"></script>
 </body>
 
 </html>
