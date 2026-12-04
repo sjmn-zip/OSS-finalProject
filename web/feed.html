@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JupGo · 습득물 피드</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="feed-page">
+    <div class="container">
+        <header class="feed-header">
+            <a href="index.html" class="jupgo-logo">Jup<span>Go</span></a>
+            <p class="feed-source">경찰청 습득물 공공데이터 · 매일 업데이트</p>
+        </header>
+
+        <!-- 필터 바 -->
+        <form id="filter-bar" class="filter-bar" role="search">
+            <label class="chip">
+                <span class="chip-label">지역</span>
+                <select name="region" id="filter-region">
+                    <option value="">전체</option>
+                    <option value="서울" selected>서울특별시</option>
+                    <option value="부산">부산광역시</option>
+                    <option value="대구">대구광역시</option>
+                    <option value="인천">인천광역시</option>
+                    <option value="광주">광주광역시</option>
+                    <option value="대전">대전광역시</option>
+                    <option value="울산">울산광역시</option>
+                    <option value="경기">경기도</option>
+                </select>
+            </label>
+            <label class="chip">
+                <span class="chip-label">물품분류</span>
+                <select name="category" id="filter-category">
+                    <option value="">전체</option>
+                </select>
+            </label>
+            <div class="chip chip-date">
+                <span class="chip-label">습득일</span>
+                <input type="date" name="from" id="filter-from" aria-label="습득일 시작">
+                <span class="chip-sep">~</span>
+                <input type="date" name="to" id="filter-to" aria-label="습득일 끝">
+            </div>
+            <label class="filter-search">
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><line x1="16" y1="16" x2="20.5" y2="20.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                <input type="search" name="q" id="filter-q" placeholder="물품명 검색 (예: 에어팟)" aria-label="물품명 검색" autocomplete="off">
+            </label>
+            <button type="submit" class="btn-primary">검색</button>
+        </form>
+
+        <div class="feed-toolbar">
+            <p class="feed-count">습득물 <strong id="feed-count">0건</strong></p>
+            <label class="sort">
+                <select id="feed-sort" aria-label="정렬">
+                    <option value="new">최신순</option>
+                    <option value="old">오래된순</option>
+                </select>
+            </label>
+        </div>
+
+        <div id="feed" class="feed" aria-live="polite"></div> <!-- 카드가 들어갈 빈 자리 -->
+        <button type="button" id="more-btn" class="btn-more" hidden>더 보기</button>
+    </div>
+
+    <script src="js/app.js"></script> <!-- 반드시 맨 아래 -->
+</body>
+
+</html>

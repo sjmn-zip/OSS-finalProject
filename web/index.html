@@ -3,14 +3,69 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>JupGo 피드 연습</title>
-    <link rel="stylesheet" href="feed.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JOOP · 습득물 찾기</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
-    <h1>JupGo</h1>
-    <div id="feed"></div> <!-- 카드가 들어갈 빈 자리 -->
-    <script src="feed.js"></script> <!-- 반드시 맨 아래 -->
+<body class="landing">
+    <main class="landing-main">
+        <!-- 로고: 두 개의 O 를 눈알로 -->
+        <h1 class="joop-logo" aria-label="JOOP">
+            <span aria-hidden="true">J</span><span class="logo-eye" aria-hidden="true"></span><span class="logo-eye" aria-hidden="true"></span><span aria-hidden="true">P</span>
+        </h1>
+
+        <!-- 히어로: 눈 + 돋보기 눈 -->
+        <svg class="hero" viewBox="0 0 400 210" role="img" aria-label="두리번거리는 눈과 돋보기">
+            <circle cx="92" cy="92" r="92" fill="#F5F5F5" />
+            <circle cx="122" cy="95" r="38" fill="#FFCC00" />
+            <circle cx="132" cy="95" r="18" fill="#0B0B0B" />
+            <circle cx="140" cy="86" r="6" fill="#FFFFFF" />
+
+            <line x1="350" y1="152" x2="384" y2="188" stroke="#FFCC00" stroke-width="22" stroke-linecap="round" />
+            <circle cx="287" cy="87" r="80" fill="#F5F5F5" stroke="#FFCC00" stroke-width="14" />
+            <circle cx="310" cy="93" r="34" fill="#FFCC00" />
+            <circle cx="319" cy="93" r="16" fill="#0B0B0B" />
+            <circle cx="326" cy="85" r="5.5" fill="#FFFFFF" />
+        </svg>
+
+        <!-- 검색창: 입력한 단어를 들고 피드 화면으로 이동 -->
+        <form class="landing-search" action="feed.html" method="get" role="search">
+            <input type="search" name="q" placeholder="Search your item.  (예: 에어팟, 검정 지갑)" aria-label="물품명 검색" autocomplete="off">
+            <button type="submit" class="icon-btn" aria-label="검색">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><line x1="16" y1="16" x2="20.5" y2="20.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            </button>
+        </form>
+        <p class="landing-hint">잃어버린 물건, 경찰청에 접수된 습득물에서 찾아보세요</p>
+
+        <!-- 두 가지 찾기 방법 -->
+        <div class="entry-cards">
+            <a class="entry-card" href="feed.html">
+                <span class="entry-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 8h12l-1 12H7L6 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+                </span>
+                <h2>물품으로 찾기</h2>
+                <p>지갑, 휴대폰, 가방처럼 물건 종류와 지역, 날짜로 걸러서 피드로 봐요</p>
+                <span class="entry-link">물품 검색 →</span>
+            </a>
+            <a class="entry-card" href="/map">
+                <span class="entry-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+                </span>
+                <h2>장소로 찾기</h2>
+                <p>잃어버린 곳 주변 지도에서 가까운 경찰서와 습득 위치를 확인해요</p>
+                <span class="entry-link">지도 검색 →</span>
+                <span class="entry-corner" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="14" height="14"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><line x1="16" y1="16" x2="20.5" y2="20.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+                </span>
+            </a>
+        </div>
+    </main>
+
+    <footer class="landing-footer">JOOP · 경찰청 습득물 공공데이터 기반</footer>
 </body>
 
 </html>
