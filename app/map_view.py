@@ -1,6 +1,6 @@
 import folium as f
 
-def HTMLmaker(y, x, name):
+def render_map_html(y, x, name):
     show_marker = False
 
     if x is None or y is None:
