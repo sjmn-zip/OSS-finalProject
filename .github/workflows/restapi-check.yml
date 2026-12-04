@@ -1,0 +1,45 @@
+name: Kakao RESTAPI access check
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/<34>-restapi-check]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Call the REST API
+        env:
+          KAKAO_REST_API: ${{ secrets.KAKAO_REST_API}}
+        run: |
+          python - <<'EOF'
+          import os
+          import requests
+
+          key = os.getenv("KAKAO_REST_API")
+          if not key:
+              raise SystemExit("KAKAO_REST_API secret is not set")
+
+          response = requests.get(
+              "https://dapi.kakao.com/v2/local/search/keyword.json",
+              headers={"Authorization": f"KakaoAK {key}"},
+              params={"query": "종로3가역"},
+              timeout=10,
+          )
+          print(f"status={response.status_code}")
+          if response.ok:
+              print(f"documents={len(response.json().get('documents', []))}")
+          else:
+              print(f"errorType={response.json().get('errorType')}")
+
+          from app.geocode import get_coords
+          print("get_coords ok" if get_coords("종로3가역") else "get_coords returned None")
+          EOF
