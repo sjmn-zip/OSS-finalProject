@@ -1,57 +1,234 @@
+/* ===== 디자인 값 (Figma Dev Mode 값으로 바꿔도 됨) ===== */
+:root {
+    --color-bg: #0f1117;
+    --color-card: #1a1d24;
+    --color-border: #2a2d36;
+    --color-accent: #f5c518;
+    --color-on-accent: #111111;
+    --color-text: #e6e6e6;
+    --color-sub: #9aa0aa;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-8: 32px;
+
+    --radius-card: 12px;
+    --radius-photo: 8px;
+    --radius-button: 8px;
+}
+
+/* ===== 기본 ===== */
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background: #0f1117;
-    color: #e6e6e6;
-    font-family: sans-serif;
-    padding: 40px;
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: "Pretendard", system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+/* ===== 레이아웃 (Web) ===== */
+.page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: var(--space-8) var(--space-4);
+}
+
+.site-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.logo {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.logo-accent {
+    color: var(--color-accent);
+}
+
+.site-desc {
+    margin: 0;
+    font-size: 12px;
+    color: var(--color-sub);
+}
+
+/* 아직 기능이 없는 자리 표시 */
+.slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-card);
+    color: var(--color-sub);
+    font-size: 14px;
+}
+
+#filters {
+    min-height: 56px;
+    margin-bottom: var(--space-6);
+}
+
+.feed-toolbar {
+    margin-bottom: var(--space-3);
+}
+
+.feed-count {
+    margin: 0;
+    font-size: 14px;
+}
+
+.feed-count strong {
+    color: var(--color-accent);
 }
 
 #feed {
     display: flex;
     flex-direction: column;
-    /* 카드를 세로로 줄 세우기 */
-    gap: 16px;
-    /* 카드 사이 간격 */
+    gap: var(--space-3);
 }
 
+.feed-message {
+    color: var(--color-sub);
+    padding: var(--space-6) 0;
+}
+
+/* ===== 카드 (Web) ===== */
 .card {
-    display: flex;
-    gap: 16px;
-    max-width: 600px;
-    padding: 16px;
-    border: 1px solid #2a2d36;
-    border-radius: 12px;
-    background: #1a1d24;
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+    gap: var(--space-4);
+    align-items: center;
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-card);
 }
 
 .card-photo {
     width: 96px;
     height: 96px;
-    flex-shrink: 0;
-    /* 글이 길어도 사진 자리가 찌그러지지 않게 */
+    border-radius: var(--radius-photo);
+    background: var(--color-border);
+}
+
+img.card-photo {
+    object-fit: cover;
+}
+
+div.card-photo {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #2a2d36;
-    border-radius: 8px;
-    font-weight: bold;
+    color: var(--color-sub);
+    font-size: 13px;
 }
 
-.card-badge {
-    display: inline-block;
-    padding: 2px 8px;
-    margin-right: 4px;
+.card-badges {
+    display: flex;
+    gap: var(--space-1);
+    margin-bottom: var(--space-1);
+}
+
+.badge {
+    padding: 2px var(--space-2);
     border-radius: 999px;
-    background: #f5c518;
-    color: #111;
     font-size: 12px;
 }
 
-.card-title {
-    margin: 8px 0 4px;
+.badge-category {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 600;
 }
 
-.card-meta {
+.badge-status {
+    border: 1px solid var(--color-border);
+    color: var(--color-sub);
+}
+
+.card-title {
+    margin: 0 0 var(--space-2);
+    font-size: 16px;
+}
+
+.card-info {
     margin: 0;
-    color: #9aa0aa;
-    font-size: 14px;
+    font-size: 13px;
+}
+
+.card-info div {
+    display: flex;
+    gap: var(--space-3);
+}
+
+.card-info dt {
+    width: 56px;
+    color: var(--color-sub);
+}
+
+.card-info dd {
+    margin: 0;
+}
+
+.card-map-button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-3);
+    border: none;
+    border-radius: var(--radius-button);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.card-map-button:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+}
+
+/* ===== 필터 (Filter) ===== */
+/* 필터 담당이 여기에 추가 */
+
+/* ===== 지도 (Map) ===== */
+/* 지도 담당이 여기에 추가 */
+
+/* ===== 좁은 화면 ===== */
+@media (max-width: 600px) {
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .card {
+        grid-template-columns: 72px minmax(0, 1fr);
+    }
+
+    .card-photo {
+        width: 72px;
+        height: 72px;
+    }
+
+    .card-actions {
+        grid-column: 1 / -1;
+    }
+
+    .card-map-button {
+        width: 100%;
+        justify-content: center;
+    }
 }
