@@ -2,9 +2,8 @@ name: Kakao RESTAPI access check
 
 on:
   workflow_dispatch:
-  push:
-    branches: [feature/<34>-restapi-check]
 
+    
 permissions:
   contents: read
 
