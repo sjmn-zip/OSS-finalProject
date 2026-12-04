@@ -11,14 +11,12 @@ def search_items(items, keyword=""):
             result.append(item)
     return result
 
+
 def main_category(category):
     return (category or "").split(">")[0].strip()
 
-def filter_items(items, region=None, category=None,
-                 start_date=None, end_date=None):
-    if start_date and end_date and start_date > end_date:
-        start_date, end_date = end_date, start_date
 
+def filter_items(items, region=None, category=None, start_date=None):
     result = []
     for item in items:
         if region and item.get("region") != region:
@@ -27,13 +25,9 @@ def filter_items(items, region=None, category=None,
             full = item.get("category") or ""
             if category not in (full, main_category(full)):
                 continue
-        if start_date or end_date:
+        if start_date:
             found = item.get("foundDate")
-            if not found:
-                continue
-            if start_date and found < start_date:
-                continue
-            if end_date and found > end_date:
+            if not found or found < start_date:
                 continue
         result.append(item)
     return result
