@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JOOP · 습득물 피드</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="page">
+        <header class="site-header">
+            <!-- 로고를 누르면 첫 화면(랜딩)으로 -->
+            <a class="logo-link" href="index.html">
+                <h1 class="logo" aria-label="JOOP">
+                    J<span class="logo-eye" aria-hidden="true"></span><span class="logo-eye" aria-hidden="true"></span>P
+                </h1>
+            </a>
+            <p class="site-desc">경찰청 습득물 공공데이터 · 매일 업데이트</p>
+        </header>
+
+        <!-- 필터 자리: 필터 담당이 지역·분류·기간·검색 입력칸을 넣음 -->
+        <section id="filters" class="slot" aria-label="필터">필터 준비 중</section>
+
+        <div class="feed-toolbar">
+            <p class="feed-count">습득물 <strong id="feed-count">0</strong>건</p>
+            <p class="feed-keyword" id="feed-keyword" hidden></p>
+        </div>
+
+        <!-- 피드 자리: app.js가 카드를 그림 -->
+        <main id="feed" aria-live="polite"></main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

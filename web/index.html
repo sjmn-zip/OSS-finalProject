@@ -4,29 +4,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>JupGo</title>
+  <title>JOOP</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-  <div class="page">
-    <header class="site-header">
-      <h1 class="logo">Jup<span class="logo-accent">Go</span></h1>
-      <p class="site-desc">경찰청 습득물 공공데이터 · 매일 업데이트</p>
-    </header>
+  <main class="landing">
+    <h1 class="logo landing-logo" aria-label="JOOP">
+      J<span class="logo-eye" aria-hidden="true"></span><span class="logo-eye" aria-hidden="true"></span>P
+    </h1>
 
-    <!-- 필터 자리: 필터 담당이 지역·분류·기간·검색 입력칸을 넣음 -->
-    <section id="filters" class="slot" aria-label="필터">필터 준비 중</section>
+    <!-- 눈 + 돋보기 그림 (꾸밈용이라 화면 읽기에서는 건너뜀) -->
+    <svg class="landing-art" viewBox="0 0 320 170" aria-hidden="true">
+      <circle cx="90" cy="85" r="66" fill="#f2f2f2" />
+      <circle cx="104" cy="85" r="30" fill="#f5c518" />
+      <circle cx="108" cy="83" r="14" fill="#111" />
+      <circle cx="113" cy="78" r="4" fill="#fff" />
 
-    <div class="feed-toolbar">
-      <p class="feed-count">습득물 <strong id="feed-count">0</strong>건</p>
-    </div>
+      <line x1="262" y1="128" x2="292" y2="160" stroke="#f5c518" stroke-width="16" stroke-linecap="round" />
+      <circle cx="225" cy="85" r="56" fill="#f2f2f2" stroke="#f5c518" stroke-width="14" />
+      <circle cx="232" cy="85" r="24" fill="#f5c518" />
+      <circle cx="235" cy="83" r="11" fill="#111" />
+      <circle cx="239" cy="79" r="3" fill="#fff" />
+    </svg>
 
-    <!-- 피드 자리: app.js가 카드를 그림 -->
-    <main id="feed" aria-live="polite"></main>
-  </div>
+    <p class="landing-caption">JOOP · 경찰청 습득물 공공데이터 기반</p>
 
-  <script src="js/app.js"></script>
+    <!-- 검색하면 feed.html?q=검색어 로 이동 (JS 없이 HTML만으로 동작) -->
+    <form class="search-box" action="feed.html" method="get" role="search">
+      <input class="search-input" type="search" name="q" placeholder="Search your item. (예: 에어팟, 검정 지갑)"
+        aria-label="찾는 물건 검색">
+      <button class="search-button" type="submit" aria-label="검색">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.5" />
+          <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+      </button>
+    </form>
+    <p class="search-help">잃어버린 물건, 경찰청에 접수된 습득물에서 찾아보세요</p>
+  </main>
 </body>
 
 </html>

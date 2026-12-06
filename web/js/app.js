@@ -1,5 +1,9 @@
 const feed = document.querySelector("#feed");
 const feedCount = document.querySelector("#feed-count");
+const feedKeyword = document.querySelector("#feed-keyword");
+
+// 필터 담당의 목록 창구 주소 (데모 통합 이슈 약속, 바뀌면 여기만 수정)
+const API_URL = "/api/items";
 
 // HTML 특수문자를 "그냥 글자"로 바꾸기
 function escapeHtml(text) {
@@ -64,17 +68,28 @@ function renderFeed(items) {
 //    filters 예: { category: "지갑", start: "2026-11-20", end: "2026-12-04", q: "에어팟" }
 async function loadItems(filters = {}) {
   const params = new URLSearchParams(filters);
-  const response = await fetch(`/api/items?${params}`);
+  const response = await fetch(`${API_URL}?${params}`);
   if (!response.ok) {
     throw new Error(`목록을 불러오지 못했습니다 (${response.status})`);
   }
   return await response.json();
 }
 
-// ⑤ 시작: 조건 없이 전체 목록을 가져와서 그리기, 실패하면 안내 문구
+// 랜딩에서 넘어온 검색어 읽기: feed.html?q=에어팟 → "에어팟"
+function getKeywordFromAddress() {
+  return (new URLSearchParams(location.search).get("q") ?? "").trim();
+}
+
+// ⑤ 시작: 검색어가 있으면 그 조건으로, 없으면 전체 목록
 async function start() {
+  const keyword = getKeywordFromAddress();
+  if (keyword) {
+    feedKeyword.textContent = `"${keyword}" 검색 결과`;
+    feedKeyword.hidden = false;
+  }
+
   try {
-    const items = await loadItems();
+    const items = await loadItems(keyword ? { q: keyword } : {});
     renderFeed(items);
   } catch (error) {
     feedCount.textContent = 0;
