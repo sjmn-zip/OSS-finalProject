@@ -1,4 +1,4 @@
-from app.filter import search_items
+from app.filter import filter_items, search_items
 
 ITEMS = [
     {"name": "검정색 지갑", "title": "강남역 지갑 습득"},
@@ -29,3 +29,51 @@ def test_no_match_returns_empty():
 
 def test_missing_fields_do_not_fail():
     assert len(search_items([{"name": "지갑"}], "지갑")) == 1
+
+
+FILTER_ITEMS = [
+    {"name": "검정 지갑", "category": "지갑 > 남성용 지갑",
+     "foundDate": "2026-11-20", "region": "LCA000"},
+    {"name": "아이폰", "category": "휴대폰 > 스마트폰",
+     "foundDate": "2026-11-21", "region": "LCA000"},
+    {"name": "카드지갑", "category": "지갑 > 여성용 지갑",
+     "foundDate": "2026-11-25", "region": "LCI000"},
+    {"name": "우산", "category": "기타물품 > 우산"},
+]
+
+
+def test_no_conditions_returns_all():
+    assert len(filter_items(FILTER_ITEMS)) == 4
+
+
+def test_filter_by_category():
+    assert len(filter_items(FILTER_ITEMS, category="지갑")) == 2
+
+
+def test_filter_by_full_category():
+    result = filter_items(FILTER_ITEMS, category="지갑 > 여성용 지갑")
+    assert [item["name"] for item in result] == ["카드지갑"]
+
+
+def test_filter_by_region():
+    assert len(filter_items(FILTER_ITEMS, region="LCA000")) == 2
+
+
+def test_combined_conditions():
+    result = filter_items(FILTER_ITEMS, region="LCA000", category="지갑",
+                          start_date="2026-11-19")
+    assert [item["name"] for item in result] == ["검정 지갑"]
+
+
+def test_start_date_is_included():
+    result = filter_items(FILTER_ITEMS, start_date="2026-11-21")
+    assert [item["name"] for item in result] == ["아이폰", "카드지갑"]
+
+
+def test_items_without_date_are_excluded_by_date_filter():
+    result = filter_items(FILTER_ITEMS, start_date="2026-11-01")
+    assert [item["name"] for item in result] == ["검정 지갑", "아이폰", "카드지갑"]
+
+
+def test_filter_no_match_returns_empty():
+    assert filter_items(FILTER_ITEMS, category="노트북") == []
