@@ -3,6 +3,7 @@
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
+from app.items_router import router as items_router
 from app.map_router import router as map_router
 
 
