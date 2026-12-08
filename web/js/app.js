@@ -65,7 +65,7 @@ function renderFeed(items) {
 }
 
 // ④ 서버에서 분실물 목록 가져오기 (팀 약속: loadItems)
-//    filters 예: { category: "지갑", start: "2026-11-20", end: "2026-12-04", q: "에어팟" }
+//    filters 예: { category: "지갑", start: "2026-11-20", q: "에어팟" }
 async function loadItems(filters = {}) {
   const params = new URLSearchParams(filters);
   const response = await fetch(`${API_URL}?${params}`);
