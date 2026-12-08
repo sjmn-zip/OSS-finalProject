@@ -11,7 +11,7 @@ router = APIRouter()
 
 
 def load_items(data_dir=None):
-    """Load items from index.json and the daily files, newest date first."""
+    """Load items from index.json and the monthly folders, newest date first."""
     data_dir = Path(data_dir or DATA_DIR)
     index_file = data_dir / "index.json"
     if not index_file.exists():
@@ -20,7 +20,7 @@ def load_items(data_dir=None):
     index = json.loads(index_file.read_text(encoding="utf-8"))
     items = []
     for date in index.get("dates", []):
-        daily_file = data_dir / f"{date}.json"
+        daily_file = data_dir / date[:7] / f"{date}.json"
         if daily_file.exists():
             items.extend(json.loads(daily_file.read_text(encoding="utf-8")))
     return items
