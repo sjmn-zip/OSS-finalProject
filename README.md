@@ -2,7 +2,7 @@
 
 Browse recently found items in Korea as a simple feed, instead of searching for one specific item.
 
-> **Status:** Proposal stage (Week 12). The features below are planned and not yet implemented.
+> **Status:** Working demo. The app runs locally with real police data from the last 30 days.
 
 ---
 
@@ -13,7 +13,7 @@ If you are not sure where or when you lost something, it is hard to look through
 recently found items at a glance.
 
 This project shows found items as a **feed of cards** that you can narrow down by
-region, date, and item type.
+keyword, item type, and date.
 
 ## Intended Users
 
@@ -22,12 +22,12 @@ region, date, and item type.
 
 ## Features (MVP)
 
-- [ ] **Found-item feed:** cards with item name, category, date, place found, storage place, and photo (if available)
-- [ ] **Page navigation:** 20 items per page
-- [ ] **Filters:** region, date range, and item type
-- [ ] **Map view:** show storage places on a map *(depends on whether location data is usable; fallback: [TODO: team decision])*
-- [ ] **Privacy protection:** hide photos for categories that may show personal information (ID cards, credit cards, passports)
-- [ ] **Sample data mode:** run the app without an API key
+- [x] **Found-item feed:** cards with item name, category, found date, storage place, and photo (if available)
+- [x] **Keyword search:** search by item name
+- [ ] **Filters:** item type and found date
+- [x] **Map view:** show an item's storage place on a map
+- [x] **Privacy protection:** hide photos for categories that may show personal information (ID cards, credit cards, passports)
+- [x] **Automatic updates:** collect the last 30 days of data every 6 hours
 
 ### Out of Scope (v1)
 
@@ -39,56 +39,110 @@ region, date, and item type.
 ## Tech Stack
 
 - **Python 3.10+** (same version as our CI)
-- **FastAPI** for the web server
-- [TODO: template engine and other libraries once confirmed]
+- **FastAPI** and **Uvicorn** for the web server
+- **HTML, CSS, and JavaScript** for the web pages (no framework)
+- **folium** (OpenStreetMap) for the map, and the **Kakao Local API** to find the coordinates of a storage place
+- **GitHub Actions** for tests and scheduled data collection
+- **pytest** and **flake8** for tests and linting
 
 ## Data Source
 
-- **National Police Agency — Portal Institution Found Item Information Service**
-  (Public Data Portal, data.go.kr, `LosfundInfoInqireService`)
+- **National Police Agency: Portal Institution Found Item Information Service**
+  ([경찰청_포털기관 습득물정보 조회 서비스](https://www.data.go.kr/data/15057670/openapi.do), `LosPtfundInfoInqireService`)
 - Format: XML (REST)
-- [TODO: verify the data usage terms and add the required attribution]
+- Terms of use: no restrictions (이용허락범위 제한 없음), as listed on data.go.kr
+
+### How the data is updated
+
+A GitHub Actions workflow ([collect.yml](.github/workflows/collect.yml)) collects the last 30 days of items
+for 18 regions every 6 hours and saves them to the [`data` branch](../../tree/data).
+The app reads these files, so you do not need a police API key to run it.
+
+```
+data/
+├── index.json               # update time and the list of dates
+├── regions.json             # region codes and names
+└── YYYY-MM/YYYY-MM-DD.json  # items found on that date
+```
 
 ## Getting Started
 
-### 1. Get an API key
-
-1. Sign in to [data.go.kr](https://www.data.go.kr)
-2. Apply for the found item information service above
-3. Copy your service key
-
-### 2. Install and run
-
-> **[TODO]** The commands below are the planned setup. Run them yourself and fix them before merging this README.
+You need **Python 3.10+** and **git**. Clone the repository instead of downloading the ZIP, because the data comes from a separate branch.
 
 ```bash
-# create and activate a virtual environment
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-
-# install dependencies
-pip install -r requirements.txt
-
-# set the API key (never commit your key)
-export LOST_FOUND_API_KEY="your-key"   # Windows PowerShell: $env:LOST_FOUND_API_KEY="your-key"
-
-# start the server
-uvicorn app.main:app --reload
+git clone https://github.com/sjmn-zip/OSS-finalProject.git
+cd OSS-finalProject
 ```
 
-Then open `http://localhost:8000` in your browser.
+### 1. Add a Kakao API key (optional)
 
-### Run without an API key (sample data mode)
+The key is only used to find storage places on the map. Without it, the feed and search still work, but the map opens without a marker.
 
-[TODO: command for sample data mode]
+1. Create an app on [Kakao Developers](https://developers.kakao.com) and copy its REST API key
+2. Create a `.env` file in the project root (never commit it):
+
+```
+KAKAO_REST_API=your-key
+```
+
+### 2. Run
+
+```bash
+py run.py        # Windows
+python3 run.py   # macOS / Linux
+```
+
+The script creates `.venv`, installs the packages, gets the latest data, starts the server, and opens `http://localhost:8000`.
+Run it again to update the data. Press `Ctrl+C` to stop the server.
+
+### Run the tests
+
+```bash
+python -m pip install pytest
+python -m pytest
+```
+
+Run this inside the virtual environment. The tests do not call the real APIs, so no key is needed.
 
 ## Example Usage
 
-[TODO: screenshot of the feed page]
+1. Open `http://localhost:8000` and search for an item, such as `에어팟`
+2. Look through the cards to find your item
+3. Click **지도 보기** on a card to see its storage place on a map
+
+You can also open these addresses directly. `/api/items` returns JSON:
+
+| Address | Result |
+| --- | --- |
+| `/api/items?q=에어팟` | Items with the keyword in the name or title |
+| `/api/items?category=지갑` | Items in one category |
+| `/api/items?start=2026-12-01` | Items found on or after a date |
+| `/map?place=종로경찰서` | Map page for a storage place |
+
+`q`, `category`, and `start` can be used together.
 
 ## Project Structure
 
-[TODO: add after the team confirms the folder layout]
+```
+├── app/                  # FastAPI server
+│   ├── main.py           # entry point
+│   ├── items_router.py   # /api/items
+│   ├── filter.py         # keyword search and filters
+│   ├── map_router.py     # /map
+│   ├── map_view.py       # draws the map (folium)
+│   └── geocode.py        # place name to coordinates (Kakao)
+├── parsing/              # data collection
+│   ├── collect.py        # collects 30 days and saves JSON files
+│   ├── lost_client.py    # police API client
+│   └── lost_parser.py    # XML to items
+├── web/                  # landing page and feed page
+├── tests/                # tests for the filters and /api/items
+├── .github/workflows/    # CI and scheduled collection
+├── run.py                # sets up and starts the app
+└── data/                 # collected data (from the data branch, not in main)
+```
+
+Tests for the map and the collector are in `app/tests/` and `parsing/tests/`.
 
 ## Team
 
@@ -96,7 +150,7 @@ Then open `http://localhost:8000` in your browser.
 | --- | --- | --- |
 | Data | @uyeonee | Fetch found-item data from the API, parse and clean it |
 | Map | @ogang9999 | Show storage places on a map |
-| Filter | @ITM-MSJ | Filter by region, date, and item type |
+| Filter | @ITM-MSJ | Search by keyword and filter by item type and date |
 | Web | @sjmn-zip | Build the feed page and connect the web pages |
 
 ## How We Work
@@ -115,9 +169,9 @@ Every change is reviewed by a teammate.
 
 ## Current Limitations
 
-- Shows only items registered in the police portal system; new items may appear with a delay
-- Live data requires an API key (use sample data mode otherwise)
-- Map view depends on whether the data provides usable location information
+- Shows only items registered in the police portal system in the last 30 days; new items may appear with a delay
+- The feed shows all matching items at once, so it can be slow without a search keyword
+- The map searches by the name of the storage place, so it may show no marker or a different place with a similar name
 - Runs locally only; not deployed online
 
 ## License
