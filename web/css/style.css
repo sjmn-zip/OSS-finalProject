@@ -312,6 +312,46 @@ div.card-photo {
 
 /* ===== 필터 (Filter) ===== */
 /* 필터 담당이 여기에 추가 */
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-form input,
+.filter-form select,
+.filter-form button {
+    padding: 8px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-button);
+    background: var(--color-card);
+    color: var(--color-text);
+    font: inherit;
+}
+
+.filter-form input[type="search"] {
+    flex: 1 1 200px;
+}
+
+.filter-form input[type="date"] {
+    color-scheme: dark;
+}
+
+.filter-form label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-sub);
+}
+
+.filter-form button {
+    cursor: pointer;
+}
+
+.filter-form button:hover {
+    border-color: var(--color-accent);
+}
 
 /* ===== 지도 (Map) ===== */
 /* 지도 담당이 여기에 추가 */
