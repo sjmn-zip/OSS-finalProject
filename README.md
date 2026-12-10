@@ -171,8 +171,19 @@ Every change is reviewed by a teammate.
 
 - Shows only items registered in the police portal system in the last 30 days; new items may appear with a delay
 - The feed shows all matching items at once, so it can be slow without a search keyword
+- The date filter uses a start date only (team decision for the newest-first feed)
+- Keyword search is a simple text match; spacing differences ("검정지갑" vs "검정 지갑") and synonyms ("핸드폰" vs "휴대폰") are not handled
 - The map searches by the name of the storage place, so it may show no marker or a different place with a similar name
+- Without a Kakao API key, the map opens without a marker
+- The JavaScript code has no automated tests; we check it in the browser
 - Runs locally only; not deployed online
+
+## Attribution
+
+- Found-item data: National Police Agency, through [data.go.kr](https://www.data.go.kr/data/15057670/openapi.do)
+- Map tiles: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+- Place search: [Kakao Local API](https://developers.kakao.com/docs/latest/en/local/dev-guide)
+- Code of Conduct: adapted from the [scikit-learn Code of Conduct](https://github.com/scikit-learn/scikit-learn/blob/main/CODE_OF_CONDUCT.md) (BSD 3-Clause License)
 
 ## License
 

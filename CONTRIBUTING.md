@@ -16,6 +16,12 @@ Everyone who takes part in this project must follow our [Code of Conduct](CODE_O
 
 If you find a bug or have an idea that has no issue yet, open a new issue first. (이슈가 없는 버그나 아이디어가 있으면 먼저 새 이슈를 만듭니다.)
 
+Start issue titles with the part they belong to: `[Web]`, `[Data]`, `[Map]`, `[Filter]`, `[Team]` or `[Docs]`. (이슈 제목은 해당하는 파트로 시작합니다.)
+
+```
+[Map] Open the map from the "지도 보기" button
+```
+
 ## 2. Set up your environment (개발 환경 설정)
 
 You need **Python 3.10 or newer**, the same version as our CI. (CI와 같은 **Python 3.10 이상**이 필요합니다.)
