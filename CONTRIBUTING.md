@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping with the Lost & Found Feed project! This guide explains how we work together. (Lost & Found Feed 프로젝트에 기여해 주셔서 고맙습니다. 이 문서는 우리 팀이 함께 일하는 방법을 설명합니다.)
+Thank you for helping with the JoopGo project! This guide explains how we work together. (JoopGo 프로젝트에 기여해 주셔서 고맙습니다. 이 문서는 우리 팀이 함께 일하는 방법을 설명합니다.)
 
 Everyone who takes part in this project must follow our [Code of Conduct](CODE_OF_CONDUCT.md). (이 프로젝트에 참여하는 모든 사람은 [행동 강령](CODE_OF_CONDUCT.md)을 따라야 합니다.)
 
@@ -79,11 +79,12 @@ python -m pytest
 
 ## 6. Commit (커밋)
 
-Write short commit messages in the imperative mood. (커밋 메시지는 짧게, 명령형으로 씁니다.)
+Write short commit messages in the imperative mood, and start them with a prefix: `feat:` for a new feature, `fix:` for a bug fix, or `docs:` for documentation. (커밋 메시지는 짧게, 명령형으로 쓰고 접두어로 시작합니다. 새 기능은 `feat:`, 버그 수정은 `fix:`, 문서는 `docs:`를 씁니다.)
 
 ```
-Add region filter to the feed page
-Fix crash when the API returns no items
+feat: add filter inputs to the feed page
+fix: handle an empty API response
+docs: update the README
 ```
 
 **Never commit** (절대 커밋하지 않을 것):

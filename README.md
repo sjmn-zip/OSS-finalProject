@@ -1,4 +1,4 @@
-# [JoopGo] — Lost & Found Feed
+# JoopGo — Lost & Found Feed
 
 Browse recently found items in Korea as a simple feed, instead of searching for one specific item.
 
