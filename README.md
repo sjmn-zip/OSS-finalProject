@@ -24,7 +24,7 @@ keyword, item type, and date.
 
 - [x] **Found-item feed:** cards with item name, category, found date, storage place, and photo (if available)
 - [x] **Keyword search:** search by item name
-- [ ] **Filters:** item type and found date
+- [x] **Filters:** item type and found date
 - [x] **Map view:** show an item's storage place on a map
 - [x] **Privacy protection:** hide photos for categories that may show personal information (ID cards, credit cards, passports)
 - [x] **Automatic updates:** collect the last 30 days of data every 6 hours
@@ -79,7 +79,7 @@ cd OSS-finalProject
 The key is only used to find storage places on the map. Without it, the feed and search still work, but the map opens without a marker.
 
 1. Create an app on [Kakao Developers](https://developers.kakao.com) and copy its REST API key
-2. Create a `.env` file in the project root (never commit it):
+2. Copy `.env.example` to `.env` (never commit it) and set your key:
 
 ```
 KAKAO_REST_API=your-key
@@ -107,7 +107,7 @@ Run this inside the virtual environment. The tests do not call the real APIs, so
 ## Example Usage
 
 1. Open `http://localhost:8000` and search for an item, such as `에어팟`
-2. Look through the cards to find your item
+2. Narrow down the cards by keyword, item type, or found date
 3. Click **지도 보기** on a card to see its storage place on a map
 
 You can also open these addresses directly. `/api/items` returns JSON:

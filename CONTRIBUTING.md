@@ -21,21 +21,13 @@ If you find a bug or have an idea that has no issue yet, open a new issue first.
 You need **Python 3.10 or newer**, the same version as our CI. (CI와 같은 **Python 3.10 이상**이 필요합니다.)
 
 ```bash
-# create and activate a virtual environment
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-
-# install dependencies
-pip install -r requirements.txt
-
-# set the API key (never commit your key)
-export LOST_FOUND_API_KEY="your-key"   # Windows PowerShell: $env:LOST_FOUND_API_KEY="your-key"
-
-# start the server
-uvicorn app.main:app --reload
+py run.py        # Windows
+python3 run.py   # macOS / Linux
 ```
 
-See the [README](README.md#1-get-an-api-key) for how to get an API key from data.go.kr. If you do not have a key, use sample data mode. (API 키 발급 방법은 [README](README.md#1-get-an-api-key)를 보세요. 키가 없으면 샘플 데이터 모드를 사용합니다.)
+`run.py` creates `.venv`, installs the packages, gets the latest data, and starts the server at `http://localhost:8000`. Restart it after you change Python code. (`run.py`가 `.venv` 생성, 패키지 설치, 최신 데이터 받기, 서버 실행을 모두 합니다. Python 코드를 바꾸면 다시 실행합니다.)
+
+You do not need a police API key to run the app. To see markers on the map, add a Kakao API key to `.env`. See the [README](README.md#1-add-a-kakao-api-key-optional). (앱을 실행할 때 경찰청 API 키는 필요 없습니다. 지도에 마커를 표시하려면 `.env`에 카카오 API 키를 넣습니다. 방법은 [README](README.md#1-add-a-kakao-api-key-optional)를 보세요.)
 
 ## 3. Create a branch (브랜치 만들기)
 
@@ -70,6 +62,8 @@ Branch names: `<type>/<issue-number>-<short-description>` (브랜치 이름 규�
 Run the tests before you open a pull request. (풀 리퀘스트를 열기 전에 테스트를 실행합니다.)
 
 ```bash
+source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
+pip install pytest               # first time only
 python -m pytest
 ```
 
@@ -92,7 +86,7 @@ Fix crash when the API returns no items
 * The `.venv` folder (`.venv` 폴더)
 * Scratch or debug scripts (임시 스크립트, 디버그용 파일)
 
-If you committed a key by mistake, tell the team right away and issue a new key on data.go.kr. (실수로 키를 커밋했다면 바로 팀에 알리고 data.go.kr에서 키를 재발급받습니다.)
+If you committed a key by mistake, tell the team right away and issue a new key on data.go.kr or Kakao Developers. (실수로 키를 커밋했다면 바로 팀에 알리고 data.go.kr 또는 Kakao Developers에서 키를 재발급받습니다.)
 
 ## 7. Open a pull request (풀 리퀘스트 열기)
 
@@ -119,6 +113,7 @@ If you committed a key by mistake, tell the team right away and issue a new key 
 ## 10. Data (데이터)
 
 * The found-item data comes from the National Police Agency through data.go.kr and follows the provider's terms, not our MIT License. (습득물 데이터는 data.go.kr을 통해 경찰청에서 제공하며, 우리 MIT 라이선스가 아니라 제공처의 이용 조건을 따릅니다.)
+* Do not edit `data/` or the `data` branch by hand. A workflow replaces the branch every 6 hours. (`data/` 폴더와 `data` 브랜치는 직접 수정하지 않습니다. 워크플로가 6시간마다 브랜치를 새로 교체합니다.)
 * Do not commit large raw API responses. Keep sample data small. (큰 API 응답 원본은 커밋하지 않습니다. 샘플 데이터는 작게 유지합니다.)
 
 ## Questions (질문)
@@ -127,7 +122,7 @@ If you are stuck or unsure, ask in the issue or contact a maintainer: @uyeonee, 
 
 
 
-#PR template
+# PR template
 
 <!--
 PR title: a short summary of the change
