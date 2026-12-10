@@ -17,7 +17,7 @@ def load_env(path=Path(__file__).parent.parent / ".env"):
     """Load KEY=VALUE lines from .env. Existing environment variables win."""
     if not path.exists():
         return
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
         line = line.strip()
         if line and not line.startswith("#") and "=" in line:
             k, v = line.split("=", 1)
