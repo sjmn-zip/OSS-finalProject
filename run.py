@@ -1,4 +1,4 @@
-"""Set up and run JupGo in one step: python run.py
+"""Set up and run JoopGo in one step: python run.py
 
 1. Create .venv if it is missing
 2. Install requirements.txt
